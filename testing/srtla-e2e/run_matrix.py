@@ -187,6 +187,8 @@ def run(scn, name, variant, out, seed, ips, slot=0):
     if len(ips) < len(scn['links']):
         sys.exit('scenario %s needs %d links but only %d local IPs are usable: %s' % (name, len(scn['links']), len(ips), ips))
     ips = ips[:len(scn['links'])]
+    if scn.get('plain'):
+        ips = ['127.0.0.1']   # the plain SRT sender does not bind: its source is 127.0.0.1 in every slot
     open(os.path.join(d, 'ips.txt'), 'w').write('\n'.join(ips) + '\n')
     cfg = dict(listen=['0.0.0.0', port_proxy], upstream=['127.0.0.1', port_rcv], seed=seed, log=os.path.join(d, 'proxy.jsonl'),
                links={ip: lc for ip, lc in zip(ips, scn['links'])},
