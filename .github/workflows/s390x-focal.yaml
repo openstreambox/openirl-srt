@@ -2,9 +2,9 @@ name: QEMU to run s390x-focal
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
   pull_request:
-    branches: [ master ]
+    branches: [ main ]
 
 jobs:
   Tests:
