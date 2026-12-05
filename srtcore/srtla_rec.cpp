@@ -796,6 +796,13 @@ void srt::SrtlaRec::onPeriodic(const time_point& now)
                         it->last_keepalive = now;
                     }
                 }
+                else if (count_milliseconds(now - it->last_rcvd) > LINK_IDLE_MS
+                         && count_milliseconds(now - it->last_keepalive) >= KEEPALIVE_PERIOD_MS)
+                {
+                    // Probe a silent link.
+                    sendKeepalive(it->addr);
+                    it->last_keepalive = now;
+                }
             }
         }
     }
